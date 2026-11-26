@@ -49,7 +49,7 @@ async function initDb() {
   const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
   await pool.query(
     `INSERT INTO admins(email,password_hash) VALUES($1,$2)
-     ON CONFLICT(email) DO NOTHING`, [email, hash]
+     ON CONFLICT(email) DO UPDATE SET password_hash = EXCLUDED.password_hash`, [email, hash]
   );
 }
 
